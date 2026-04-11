@@ -93,7 +93,7 @@ def reset_method_2(username):
     """Method 2: Mobile API with User ID"""
     try:
         username = username.split('@gmail.com')[0].split('@')[0]
-    except:
+    except Exception:
         pass
     
     # Get user ID
@@ -114,7 +114,7 @@ def reset_method_2(username):
     try:
         profile_response = requests.get(profile_url, headers=profile_headers, timeout=10).json()
         user_id = profile_response['data']['user']['id']
-    except:
+    except Exception:
         return False, "Failed to retrieve user profile", None
     
     # Send reset request
@@ -558,7 +558,7 @@ async def broadcast_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 text=f"📢 Broadcast from Admin:\n\n{message}"
             )
             success += 1
-        except:
+        except Exception:
             failed += 1
     
     await update.message.reply_text(
@@ -623,7 +623,7 @@ async def approve_user(update: Update, context: ContextTypes.DEFAULT_TYPE):
                      "Send /start to begin.",
                 parse_mode='Markdown'
             )
-        except:
+        except Exception:
             pass
         
         await update.message.reply_text(
@@ -657,7 +657,7 @@ async def deny_user(update: Update, context: ContextTypes.DEFAULT_TYPE):
                      "Contact admin for more info.",
                 parse_mode='Markdown'
             )
-        except:
+        except Exception:
             pass
         
         await update.message.reply_text(f"❌ User {user_id} denied.")
@@ -670,7 +670,7 @@ async def deny_user(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     """Run the bot"""
-    application = Application.builder().token(TOKEN).concurrent_updates(True).build()
+    application = Application.builder().token(TOKEN).concurrent_updates(True).post_init(notify_admin).build()
     
     # Conversation handler for password reset
     reset_conv = ConversationHandler(
